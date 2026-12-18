@@ -9,11 +9,6 @@
   var WA_NUMBER = "593999221182";
   var EMAIL = "abogadosconsultoreslatacunga@gmail.com";
 
-  /* Clave pública de Web3Forms (web3forms.com).
-     Pega la clave entre las comillas y el formulario intentará enviar
-     una copia al correo además de abrir WhatsApp. */
-  var WEB3FORMS_KEY = "";
-
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (selector, root) { return (root || document).querySelector(selector); };
   var $$ = function (selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); };
@@ -25,32 +20,19 @@
   if (year) year.textContent = new Date().getFullYear();
 
   /* -----------------------------------------------------------------------
-     WhatsApp: app en el móvil y WhatsApp Web en computador
+     WhatsApp: app en el móvil y WhatsApp Web en computador.
+     Los enlaces se abren en una pestaña nueva y la web sigue abierta.
      ----------------------------------------------------------------------- */
-  function openWhatsApp(text) {
+  function whatsappUrl(text) {
     var message = encodeURIComponent(text || "Hola, quisiera una consulta gratuita.");
     if (isMobile) {
-      window.location.href = "https://wa.me/" + WA_NUMBER + "?text=" + message;
-      return;
+      return "https://wa.me/" + WA_NUMBER + "?text=" + message;
     }
-
-    var chat = window.open(
-      "https://web.whatsapp.com/send?phone=" + WA_NUMBER + "&text=" + message,
-      "_blank",
-      "noopener"
-    );
-
-    if (!chat) {
-      window.location.href = "https://wa.me/" + WA_NUMBER + "?text=" + message;
-    }
+    return "https://web.whatsapp.com/send?phone=" + WA_NUMBER + "&text=" + message;
   }
 
   $$("[data-wa]").forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      openWhatsApp(link.getAttribute("data-wa"));
-    });
+    link.href = whatsappUrl(link.getAttribute("data-wa"));
   });
 
   /* -----------------------------------------------------------------------
@@ -255,7 +237,7 @@
   });
 
   /* -----------------------------------------------------------------------
-     Formulario: validación, WhatsApp y copia por Web3Forms / correo
+     Formulario: validación y borrador del caso en Gmail
      ----------------------------------------------------------------------- */
   if (!caseForm) return;
 
@@ -265,7 +247,6 @@
   var fieldMessage = $("#message");
   var fieldConsent = $("#consent");
   var botcheck = $("#botcheck");
-  var submitButton = $("#submitButton");
   var formStatus = $("#formStatus");
 
   function clearError(input) {
@@ -331,17 +312,21 @@
       (data.email ? "\nCorreo: " + data.email : "");
   }
 
-  function showStatus(text, isError, mailtoHref) {
+  function showStatus(text, isError, linkData) {
     if (!formStatus) return;
     formStatus.textContent = text;
     formStatus.classList.add("is-visible");
     formStatus.classList.toggle("is-error", Boolean(isError));
 
-    if (mailtoHref) {
+    if (linkData) {
       formStatus.appendChild(document.createTextNode(" "));
       var link = document.createElement("a");
-      link.href = mailtoHref;
-      link.textContent = "Enviar copia por correo";
+      link.href = linkData.href;
+      link.textContent = linkData.label;
+      if (linkData.newTab) {
+        link.target = "_blank";
+        link.rel = "noopener";
+      }
       formStatus.appendChild(link);
       formStatus.appendChild(document.createTextNode("."));
     }
@@ -353,26 +338,21 @@
     formStatus.textContent = "";
   }
 
-  function sendToWeb3Forms(data) {
-    var payload = {
-      access_key: WEB3FORMS_KEY,
-      subject: "Nueva consulta gratuita: " + data.topic,
-      from_name: "Web Abogados Consultores",
-      name: data.name,
-      phone: data.phone,
-      message: "Tipo de caso: " + data.topic + "\n\n" + data.message,
-      botcheck: false
-    };
-    if (data.email) payload.email = data.email;
+  function gmailComposeUrl(subject, body) {
+    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL) +
+      "&su=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  }
 
-    return fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      keepalive: true,
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload)
-    }).then(function (response) {
-      return response.json();
-    });
+  function openNewTab(url) {
+    var win = window.open(url, "_blank");
+    if (!win) return false;
+    try {
+      win.opener = null;
+    } catch (error) {
+      /* Algunos navegadores no permiten modificar opener. */
+    }
+    return true;
   }
 
   caseForm.addEventListener("submit", function (event) {
@@ -390,40 +370,19 @@
       return;
     }
 
-    var message = buildMessage(data);
-    var mailto = "mailto:" + EMAIL +
-      "?subject=" + encodeURIComponent("Consulta gratuita: " + data.topic) +
-      "&body=" + encodeURIComponent(message);
+    var subject = "Consulta gratuita: " + data.topic + " - " + data.name;
+    var body = buildMessage(data);
+    var gmailUrl = gmailComposeUrl(subject, body);
 
-    openWhatsApp(message);
-
-    if (!WEB3FORMS_KEY) {
-      showStatus("Se abrió WhatsApp con tu caso ya escrito. Solo falta pulsar enviar. Si prefieres, también puedes enviarlo por correo.", false, mailto);
+    if (openNewTab(gmailUrl)) {
+      showStatus("Se abrió Gmail con tu caso listo para enviar. Solo falta pulsar «Enviar» en el correo.", false);
       return;
     }
 
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.setAttribute("aria-busy", "true");
-    }
-    showStatus("Se abrió WhatsApp con tu caso. También estamos enviando una copia por correo…", false);
-
-    sendToWeb3Forms(data)
-      .then(function (result) {
-        if (result && result.success) {
-          showStatus("Se abrió WhatsApp con tu caso ya escrito. Tu consulta también nos llegó por correo.", false);
-        } else {
-          showStatus("Se abrió WhatsApp con tu caso ya escrito, pero no pudimos enviar la copia por correo.", true, mailto);
-        }
-      })
-      .catch(function () {
-        showStatus("Se abrió WhatsApp con tu caso ya escrito, pero no pudimos enviar la copia por correo.", true, mailto);
-      })
-      .then(function () {
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.removeAttribute("aria-busy");
-        }
-      });
+    showStatus(
+      "No se pudo abrir Gmail automáticamente. Puedes abrir el correo desde aquí:",
+      true,
+      { href: gmailUrl, label: "Abrir Gmail", newTab: true }
+    );
   });
 })();

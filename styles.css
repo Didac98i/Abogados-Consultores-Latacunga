@@ -2110,12 +2110,6 @@ html:not(.js) .area-panel {
   margin-top: 1.2rem;
 }
 
-.form-submit[disabled] {
-  cursor: wait;
-  opacity: 0.65;
-  transform: none;
-}
-
 .form-legal {
   margin-top: 0.8rem;
   color: var(--muted);

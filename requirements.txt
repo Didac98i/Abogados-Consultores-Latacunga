@@ -38,10 +38,10 @@
 # ------------------------------------------------------------
 # SERVICIOS EXTERNOS (no son paquetes de Python)
 # ------------------------------------------------------------
-# - WhatsApp: enlaces wa.me y web.whatsapp.com para contacto.
-# - Web3Forms: https://api.web3forms.com/submit (envio opcional
-#   del formulario). Se activa colocando la clave publica en la
-#   constante WEB3FORMS_KEY dentro de script.js.
+# - WhatsApp: enlaces wa.me (movil) y web.whatsapp.com (escritorio)
+#   que se abren en una pestana nueva para contacto.
+# - Gmail: https://mail.google.com/mail/?view=cm&fs=1 (el formulario
+#   abre un borrador dirigido al correo del despacho).
 # - Google Maps: enlace externo con la ubicacion de la oficina.
 #
 # ------------------------------------------------------------
