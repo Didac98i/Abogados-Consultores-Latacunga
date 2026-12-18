@@ -2,37 +2,38 @@
 # Abogados Consultores - requisitos del sitio web
 # ============================================================
 #
-# Este proyecto es un sitio web ESTATICO (HTML, CSS y JavaScript
-# nativo). No usa Python, Node.js, bases de datos ni frameworks.
+# El sitio es ESTATICO (HTML, CSS y JavaScript nativo): no usa
+# frameworks ni bases de datos. Las fuentes e imagenes son locales.
 #
-# Por eso NO hay paquetes que instalar con:
+# Se incluyen app.py y Procfile para que las plataformas que
+# requieren un proceso web (Heroku, Railway, Render, etc.) puedan
+# iniciar la pagina con:
+#     web: gunicorn app:app
+#
+# En esas plataformas instalar dependencias con:
 #     pip install -r requirements.txt
 #
-# Este archivo se mantiene para documentar el entorno necesario
-# y para que la publicacion no requiera dependencias adicionales.
+# En un hosting estatico (Apache, Nginx, Netlify, Vercel,
+# GitHub Pages, Cloudflare Pages, cPanel, etc.) no hace falta
+# instalar nada: basta con subir los archivos del sitio.
 #
 # ------------------------------------------------------------
-# REQUISITOS DE PUBLICACION
+# ESTRUCTURA QUE DEBE SUBIRSE
 # ------------------------------------------------------------
-# - Un servidor web estatico (Apache, Nginx, Netlify, Vercel,
-#   GitHub Pages, Cloudflare Pages, etc.).
-# - Subir la carpeta completa del sitio conservando su estructura:
-#
 #     index.html
+#     legal.html
 #     styles.css
 #     script.js
-#     legal.html
 #     robots.txt
 #     favicon.png
 #     apple-touch-icon.png
 #     og-image.jpg
 #     logo-monograma.png
-#     requirements.txt (solo documentacion; no instala paquetes)
+#     app.py
+#     Procfile
+#     requirements.txt
 #     fonts/
 #     img/
-#
-# - Subir solo los archivos de produccion. No incluir copias de
-#   prueba, respaldos ni archivos ajenos al sitio.
 #
 # ------------------------------------------------------------
 # SERVICIOS EXTERNOS (no son paquetes de Python)
@@ -43,5 +44,9 @@
 #   constante WEB3FORMS_KEY dentro de script.js.
 # - Google Maps: enlace externo con la ubicacion de la oficina.
 #
-# No agregar lineas de paquetes aqui salvo que en el futuro se
-# incorpore un backend o una herramienta que realmente los use.
+# ------------------------------------------------------------
+# DEPENDENCIAS PYTHON (solo para el proceso gunicorn)
+# ------------------------------------------------------------
+# Gunicorn >= 22 usa la variable PORT del hosting automaticamente
+# (0.0.0.0:$PORT) y, si no existe, escucha en 127.0.0.1:8000.
+gunicorn>=23.0.0
