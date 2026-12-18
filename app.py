@@ -7,6 +7,8 @@ directamente al Gmail del despacho mediante SMTP.
 Variables de entorno (elige una de las dos formas de envío):
     WEB3FORMS_KEY        Clave de acceso de Web3Forms (https://web3forms.com).
                          Envía por HTTPS; funciona en cualquier hosting.
+                         Si no se define, se usa la clave pública configurada
+                         en DEFAULT_WEB3FORMS_KEY.
     GMAIL_APP_PASSWORD   Contraseña de aplicación de Google. Envía por SMTP
                          directo (requiere que el hosting permita los puertos
                          465 o 587).
@@ -41,6 +43,7 @@ from urllib.parse import unquote
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DEFAULT_GMAIL_USER = "abogadosconsultoreslatacunga@gmail.com"
+DEFAULT_WEB3FORMS_KEY = "57d648ff-8426-479c-9617-4d6466d42892"
 SMTP_TIMEOUT = 15
 MAX_BODY_BYTES = 32 * 1024
 MAX_MESSAGE_CHARS = 5000
@@ -262,8 +265,12 @@ def _send_via_gmail_smtp(data):
         raise MailDeliveryError("No se pudo entregar el correo.") from exc
 
 
+def _web3forms_key():
+    return (os.environ.get("WEB3FORMS_KEY") or DEFAULT_WEB3FORMS_KEY).strip()
+
+
 def _send_via_web3forms(data):
-    access_key = (os.environ.get("WEB3FORMS_KEY") or "").strip()
+    access_key = _web3forms_key()
     if not access_key:
         raise MailConfigError("Falta configurar WEB3FORMS_KEY.")
 
@@ -330,7 +337,7 @@ def _send_via_web3forms(data):
 
 
 def _send_contact_email(data):
-    if (os.environ.get("WEB3FORMS_KEY") or "").strip():
+    if _web3forms_key():
         _send_via_web3forms(data)
         return
     _send_via_gmail_smtp(data)

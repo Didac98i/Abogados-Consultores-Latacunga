@@ -47,10 +47,11 @@
 #
 # OPCION A - Web3Forms (recomendada; funciona en cualquier hosting
 # porque usa HTTPS):
-#   1. Entra a https://web3forms.com con el correo del despacho y
-#      solicita la clave de acceso gratuita (llega por correo).
-#   2. Define en el hosting:
-#        WEB3FORMS_KEY=tu_clave_de_acceso
+#   La clave de acceso ya esta configurada en app.py dentro de
+#   DEFAULT_WEB3FORMS_KEY, por lo que el formulario funciona sin
+#   configurar nada mas en el hosting. Si prefieres no tener la clave
+#   en el codigo, define WEB3FORMS_KEY en el hosting (tiene prioridad)
+#   y deja DEFAULT_WEB3FORMS_KEY vacio.
 #
 # OPCION B - Gmail SMTP directo (solo si el hosting permite salida
 # a los puertos 465 o 587; Railway Hobby/Free y Render Free los
