@@ -7,7 +7,6 @@
   /* Número de WhatsApp en formato internacional, sin + ni ceros.
      0999 221 182  ->  593999221182 */
   var WA_NUMBER = "593999221182";
-  var EMAIL = "abogadosconsultoreslatacunga@gmail.com";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (selector, root) { return (root || document).querySelector(selector); };
@@ -237,7 +236,7 @@
   });
 
   /* -----------------------------------------------------------------------
-     Formulario: validación y borrador del caso en Gmail
+     Formulario: validación y envío directo por Gmail (POST /api/contact)
      ----------------------------------------------------------------------- */
   if (!caseForm) return;
 
@@ -247,7 +246,10 @@
   var fieldMessage = $("#message");
   var fieldConsent = $("#consent");
   var botcheck = $("#botcheck");
+  var submitButton = $("#submitButton");
+  var submitLabel = submitButton ? $("span", submitButton) : null;
   var formStatus = $("#formStatus");
+  var sending = false;
 
   function clearError(input) {
     if (!input) return;
@@ -273,7 +275,7 @@
 
     if (name.length < 3) errors.name = "Escribe tu nombre completo.";
     if (phone.replace(/\D/g, "").length < 7) errors.phone = "Escribe un número donde podamos contactarte.";
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = "Revisa el formato del correo.";
+    if (email && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) errors.email = "Revisa el formato del correo.";
     if (message.length < 15) errors.message = "Cuéntanos brevemente qué pasó (al menos una frase).";
     if (!fieldConsent || !fieldConsent.checked) errors.consent = "Marca la casilla para poder enviar tu caso.";
     if (botcheck && botcheck.checked) errors.botcheck = "No se pudo enviar el formulario.";
@@ -304,59 +306,23 @@
     };
   }
 
-  function buildMessage(data) {
-    return "Hola, soy " + data.name + ". Quisiera una consulta gratuita.\n" +
-      "Tipo de caso: " + data.topic + "\n\n" +
-      data.message + "\n\n" +
-      "Mi contacto: " + data.phone +
-      (data.email ? "\nCorreo: " + data.email : "");
-  }
-
-  function showStatus(text, isError, linkData) {
+  function showStatus(text, state) {
     if (!formStatus) return;
     formStatus.textContent = text;
     formStatus.classList.add("is-visible");
-    formStatus.classList.toggle("is-error", Boolean(isError));
-
-    if (linkData) {
-      formStatus.appendChild(document.createTextNode(" "));
-      var link = document.createElement("a");
-      link.href = linkData.href;
-      link.textContent = linkData.label;
-      if (linkData.newTab) {
-        link.target = "_blank";
-        link.rel = "noopener";
-      }
-      formStatus.appendChild(link);
-      formStatus.appendChild(document.createTextNode("."));
-    }
+    formStatus.classList.toggle("is-error", state === "error");
+    formStatus.classList.toggle("is-success", state === "success");
   }
 
   function hideStatus() {
     if (!formStatus) return;
-    formStatus.classList.remove("is-visible", "is-error");
+    formStatus.classList.remove("is-visible", "is-error", "is-success");
     formStatus.textContent = "";
-  }
-
-  function gmailComposeUrl(subject, body) {
-    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL) +
-      "&su=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
-  }
-
-  function openNewTab(url) {
-    var win = window.open(url, "_blank");
-    if (!win) return false;
-    try {
-      win.opener = null;
-    } catch (error) {
-      /* Algunos navegadores no permiten modificar opener. */
-    }
-    return true;
   }
 
   caseForm.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (sending) return;
     hideStatus();
 
     var data = validateForm();
@@ -366,23 +332,61 @@
       })[0];
       var firstInput = firstErrorKey ? document.getElementById(firstErrorKey) : null;
       if (firstInput) firstInput.focus();
-      showStatus("Revisa los campos marcados para poder enviar tu caso.", true);
+      showStatus("Revisa los campos marcados para poder enviar tu caso.", "error");
       return;
     }
 
-    var subject = "Consulta gratuita: " + data.topic + " - " + data.name;
-    var body = buildMessage(data);
-    var gmailUrl = gmailComposeUrl(subject, body);
-
-    if (openNewTab(gmailUrl)) {
-      showStatus("Se abrió Gmail con tu caso listo para enviar. Solo falta pulsar «Enviar» en el correo.", false);
-      return;
+    sending = true;
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute("aria-busy", "true");
     }
+    if (submitLabel) submitLabel.textContent = "Enviando…";
+    showStatus("Enviando tu consulta…", "pending");
 
-    showStatus(
-      "No se pudo abrir Gmail automáticamente. Puedes abrir el correo desde aquí:",
-      true,
-      { href: gmailUrl, label: "Abrir Gmail", newTab: true }
-    );
+    fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+        topic: data.topic,
+        message: data.message,
+        consent: true,
+        botcheck: botcheck ? botcheck.checked : false
+      })
+    })
+      .then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (result) {
+          return { ok: response.ok, result: result };
+        });
+      })
+      .then(function (outcome) {
+        if (outcome.ok && outcome.result && outcome.result.success) {
+          caseForm.reset();
+          [fieldName, fieldPhone, fieldEmail, fieldMessage, fieldConsent].forEach(clearError);
+          showStatus(
+            outcome.result.message || "Tu consulta se ha enviado exitosamente. Te responderemos pronto.",
+            "success"
+          );
+          return;
+        }
+        showStatus(
+          (outcome.result && outcome.result.message) || "No se pudo enviar tu consulta. Inténtalo de nuevo en unos minutos.",
+          "error"
+        );
+      })
+      .catch(function () {
+        showStatus("No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.", "error");
+      })
+      .then(function () {
+        sending = false;
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.removeAttribute("aria-busy");
+        }
+        if (submitLabel) submitLabel.textContent = "Enviar mi caso";
+      });
   });
 })();
