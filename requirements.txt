@@ -1,0 +1,47 @@
+# ============================================================
+# Abogados Consultores - requisitos del sitio web
+# ============================================================
+#
+# Este proyecto es un sitio web ESTATICO (HTML, CSS y JavaScript
+# nativo). No usa Python, Node.js, bases de datos ni frameworks.
+#
+# Por eso NO hay paquetes que instalar con:
+#     pip install -r requirements.txt
+#
+# Este archivo se mantiene para documentar el entorno necesario
+# y para que la publicacion no requiera dependencias adicionales.
+#
+# ------------------------------------------------------------
+# REQUISITOS DE PUBLICACION
+# ------------------------------------------------------------
+# - Un servidor web estatico (Apache, Nginx, Netlify, Vercel,
+#   GitHub Pages, Cloudflare Pages, etc.).
+# - Subir la carpeta completa del sitio conservando su estructura:
+#
+#     index.html
+#     styles.css
+#     script.js
+#     legal.html
+#     robots.txt
+#     favicon.png
+#     apple-touch-icon.png
+#     og-image.jpg
+#     logo-monograma.png
+#     requirements.txt (solo documentacion; no instala paquetes)
+#     fonts/
+#     img/
+#
+# - Subir solo los archivos de produccion. No incluir copias de
+#   prueba, respaldos ni archivos ajenos al sitio.
+#
+# ------------------------------------------------------------
+# SERVICIOS EXTERNOS (no son paquetes de Python)
+# ------------------------------------------------------------
+# - WhatsApp: enlaces wa.me y web.whatsapp.com para contacto.
+# - Web3Forms: https://api.web3forms.com/submit (envio opcional
+#   del formulario). Se activa colocando la clave publica en la
+#   constante WEB3FORMS_KEY dentro de script.js.
+# - Google Maps: enlace externo con la ubicacion de la oficina.
+#
+# No agregar lineas de paquetes aqui salvo que en el futuro se
+# incorpore un backend o una herramienta que realmente los use.
