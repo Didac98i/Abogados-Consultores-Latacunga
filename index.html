@@ -21,8 +21,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/portada.jpg" as="image" fetchpriority="high">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="img/despacho.jpg" as="image" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,18 +56,33 @@
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+<svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
 <header class="site-header" id="siteHeader">
   <div class="shell header-bar">
     <a class="brand" href="#inicio">
       <img class="brand-mark" src="logo-monograma.png" alt="" width="224" height="240">
       <span class="brand-name"><span>Abogados</span><span>Consultores</span></span>
     </a>
+    <nav class="header-nav" aria-label="Secciones">
+      <a href="#quienes">La firma</a>
+      <a href="#areas">Áreas</a>
+      <a href="#como">Cómo trabajamos</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
     <div class="header-actions">
-      <a class="header-phone" href="tel:+593999703098">
-        <span class="header-phone-label">Llámanos</span>
-        <span>0999 703 098</span>
+      <a class="header-phone" href="tel:+593999703098">0999 703 098</a>
+      <a class="header-cta" href="#contacto">
+        Consulta gratuita
+        <span class="header-cta-icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="header-cta" href="#contacto">Consulta gratuita</a>
       <button class="menu-button" id="menuButton" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
         <span class="menu-button-label">Menú</span>
         <span class="menu-button-lines" aria-hidden="true"><i></i><i></i></span>
@@ -77,331 +92,306 @@
 </header>
 
 <dialog class="menu" id="menu" aria-labelledby="menuTitle">
-  <div class="menu-layout">
-    <div class="menu-main">
-      <div class="menu-top">
-        <a class="brand" href="#inicio" data-menu-link>
-          <img class="brand-mark" src="logo-monograma.png" alt="" width="224" height="240">
-          <span class="brand-name"><span>Abogados</span><span>Consultores</span></span>
-        </a>
-        <button class="menu-close" id="menuClose" type="button">Cerrar <span aria-hidden="true">×</span></button>
-      </div>
-      <div class="menu-content">
-        <h2 class="sr-only" id="menuTitle">Menú de navegación</h2>
-        <p class="eyebrow">Índice del sitio</p>
-        <nav class="menu-nav" aria-label="Navegación principal">
-          <a href="#inicio" data-menu-link><span>00</span>Inicio</a>
-          <a href="#quienes" data-menu-link><span>01</span>Quiénes somos</a>
-          <a href="#areas" data-menu-link><span>02</span>Áreas de práctica</a>
-          <a href="#como" data-menu-link><span>03</span>Cómo trabajamos</a>
-          <a href="#equipo" data-menu-link><span>04</span>Equipo</a>
-          <a href="#preguntas" data-menu-link><span>05</span>Preguntas</a>
-          <a href="#contacto" data-menu-link><span>06</span>Contacto</a>
-        </nav>
-      </div>
-      <div class="menu-bottom">
-        <div>
-          <span class="menu-label">Teléfonos y WhatsApp</span>
-          <a href="tel:+593999703098">0999 703 098</a>
-          <a href="tel:+593999221182">0999 221 182</a>
-        </div>
-        <div>
-          <span class="menu-label">Correo</span>
-          <a href="mailto:abogadosconsultoreslatacunga@gmail.com">abogadosconsultoreslatacunga@gmail.com</a>
-        </div>
-        <div>
-          <span class="menu-label">Oficina</span>
-          <p>G. Gral Maldonado y C. 2 de Mayo<br>Latacunga, Cotopaxi</p>
-        </div>
-      </div>
+  <div class="menu-inner">
+    <div class="menu-top">
+      <a class="brand" href="#inicio" data-menu-link>
+        <img class="brand-mark" src="logo-monograma.png" alt="" width="224" height="240">
+        <span class="brand-name"><span>Abogados</span><span>Consultores</span></span>
+      </a>
+      <button class="menu-close" id="menuClose" type="button">Cerrar <span aria-hidden="true">×</span></button>
     </div>
-    <aside class="menu-aside" aria-label="Consulta gratuita">
-      <img src="img/contacto.jpg" alt="" loading="lazy">
-      <div class="menu-aside-shade"></div>
-      <div class="menu-aside-copy">
-        <span class="eyebrow">Primera conversación</span>
-        <p>La consulta es <em>gratuita.</em></p>
-        <a class="round-link" href="#contacto" data-menu-link aria-label="Ir al formulario de contacto">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+    <h2 class="sr-only" id="menuTitle">Menú de navegación</h2>
+    <nav class="menu-nav" aria-label="Navegación principal">
+      <a href="#inicio" data-menu-link>Inicio</a>
+      <a href="#quienes" data-menu-link>La firma</a>
+      <a href="#areas" data-menu-link>Áreas de práctica</a>
+      <a href="#como" data-menu-link>Cómo trabajamos</a>
+      <a href="#equipo" data-menu-link>Equipo</a>
+      <a href="#preguntas" data-menu-link>Preguntas</a>
+      <a href="#contacto" data-menu-link>Contacto</a>
+    </nav>
+    <div class="menu-bottom">
+      <div>
+        <span class="menu-label">Teléfonos y WhatsApp</span>
+        <a href="tel:+593999703098">0999 703 098</a>
+        <a href="tel:+593999221182">0999 221 182</a>
       </div>
-    </aside>
+      <div>
+        <span class="menu-label">Correo</span>
+        <a href="mailto:abogadosconsultoreslatacunga@gmail.com">abogadosconsultoreslatacunga@gmail.com</a>
+      </div>
+      <a class="btn btn-gold" href="#contacto" data-menu-link>Consulta gratuita <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
   </div>
 </dialog>
 
 <main id="contenido">
-  <section class="hero" id="inicio" aria-labelledby="heroTitle">
-    <div class="hero-media" aria-hidden="true">
-      <img src="img/portada.jpg" alt="" width="1920" height="1080" fetchpriority="high">
-    </div>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="shell hero-layout">
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">Latacunga · Cotopaxi · Ecuador</p>
+  <!-- Portada -->
+  <section class="hero shell" id="inicio" aria-labelledby="heroTitle">
+    <div class="hero-frame">
+      <div class="hero-panel">
+        <p class="label label-light hero-label">Latacunga, Cotopaxi, Ecuador</p>
         <h1 class="hero-title" id="heroTitle">
-          <span class="title-line">Abogados</span>
-          <span class="title-line">especializados en</span>
-          <span class="title-line"><em>Derecho</em></span>
-          <span class="title-line"><em>Administrativo.</em></span>
+          <span class="line"><span>Abogados especializados</span></span>
+          <span class="line"><span>en Derecho Administrativo.</span></span>
         </h1>
-        <p class="hero-lede">La consulta es gratuita. Atendemos en nuestra oficina física, zoom o llamada.</p>
+        <p class="hero-lede">Atendemos en nuestra oficina, por llamada o Zoom.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#contacto">
-            Cuéntanos tu caso
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="#areas">Ver áreas de práctica</a>
+          <a class="btn btn-gold" href="#contacto">Cuéntanos tu caso <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line" href="#areas">Ver áreas de práctica</a>
         </div>
       </div>
-    </div>
-    <div class="shell hero-foot">
-      <a class="scroll-cue" href="#quienes"><span class="scroll-cue-line" aria-hidden="true"></span>Desliza para conocer más</a>
-      <p class="hero-foot-note">Derecho administrativo<br>Civil y penal</p>
+      <div class="hero-media">
+        <img src="img/despacho.jpg" alt="Abogado revisando y firmando un expediente en su escritorio" width="864" height="1032" fetchpriority="high">
+        <div class="hero-media-shade" aria-hidden="true"></div>
+        <p class="hero-media-caption">Defensa frente a la Contraloría<br>y otras entidades públicas</p>
+        <a class="round-btn round-btn-light hero-scroll" href="#quienes" aria-label="Bajar a la siguiente sección"><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <div class="ticker-group">
-        <span>Glosas</span><i></i><span>Títulos de crédito</span><i></i><span>Sanciones de Contraloría</span><i></i><span>Reintegros</span><i></i><span>Responsabilidades civiles y administrativas</span><i></i><span>Derecho civil</span><i></i><span>Derecho penal</span><i></i>
-      </div>
-      <div class="ticker-group">
-        <span>Glosas</span><i></i><span>Títulos de crédito</span><i></i><span>Sanciones de Contraloría</span><i></i><span>Reintegros</span><i></i><span>Responsabilidades civiles y administrativas</span><i></i><span>Derecho civil</span><i></i><span>Derecho penal</span><i></i>
-      </div>
-    </div>
-  </div>
-
-  <section class="section about" id="quienes" aria-labelledby="aboutTitle">
+  <!-- Quiénes somos -->
+  <section class="section intro" id="quienes" aria-labelledby="introTitle">
     <div class="shell">
-      <div class="about-grid">
-        <div class="about-copy">
-          <p class="eyebrow reveal">01 — Quiénes somos</p>
-          <h2 class="section-title reveal" id="aboutTitle">Un consorcio jurídico a nivel <em>nacional.</em></h2>
-          <div class="about-text reveal">
-            <p class="lead">Somos una firma legal ecuatoriana comprometida con el ejercicio responsable del Derecho y la protección de los intereses de quienes confían en nuestros servicios. Nos distinguimos por una visión integral de la práctica jurídica, basada en la preparación, la ética profesional y el compromiso con cada caso. Nuestro ámbito de actuación comprende las áreas del Derecho Administrativo, Civil y Penal, desde las cuales brindamos acompañamiento y representación jurídica con responsabilidad, seriedad y vocación de servicio.</p>
-          </div>
-          <a class="text-link reveal" href="#equipo">Conoce al equipo <span aria-hidden="true">↗</span></a>
-        </div>
+      <p class="label label-lg reveal">Quiénes somos</p>
+      <h2 class="section-title intro-title reveal" id="introTitle">Un consorcio jurídico<br>a nivel nacional.</h2>
+      <div class="intro-columns reveal">
+        <p>Actuamos en Derecho Administrativo, Civil y Penal, y desde esas áreas brindamos acompañamiento y representación jurídica con responsabilidad, seriedad y vocación de servicio.</p>
+        <p>Estamos comprometidos con el ejercicio responsable del Derecho y la protección de los intereses de quienes confían en nuestros servicios. Nos distinguimos por una visión integral de la práctica jurídica.</p>
       </div>
+      <a class="text-link reveal" href="#equipo">Conoce al equipo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <ul class="values reveal">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5h11l5 5v9z"/><path d="M8 10h6M8 14h8"/></svg>Preparación</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>Ética profesional</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Compromiso con cada caso</li>
+      </ul>
     </div>
   </section>
 
-  <section class="section areas" id="areas" aria-labelledby="areasTitle" data-active-area="0">
-    <div class="areas-glow" aria-hidden="true"></div>
+  <!-- Áreas de práctica: carrusel -->
+  <section class="section areas" id="areas" aria-labelledby="areasTitle">
     <div class="shell">
-      <div class="areas-head">
-        <p class="eyebrow reveal">02 — Áreas de práctica</p>
-        <h2 class="section-title reveal" id="areasTitle">Casos que <em>llevamos.</em></h2>
+      <div class="section-head">
+        <div>
+          <p class="label reveal">Áreas de práctica</p>
+          <h2 class="section-title reveal" id="areasTitle">Casos que llevamos.</h2>
+        </div>
+        <div class="carousel-controls reveal">
+          <span class="carousel-count" aria-hidden="true"><b id="slideCurrent">01</b> / <span id="slideTotal">03</span></span>
+          <button class="round-btn" type="button" id="slidePrev" aria-label="Área anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button class="round-btn round-btn-dark" type="button" id="slideNext" aria-label="Área siguiente"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
       </div>
-      <div class="areas-layout">
-        <div class="areas-list">
-          <article class="area is-open" data-area="0">
-            <h3 class="area-heading">
-              <button class="area-trigger reveal" id="areaTrigger0" type="button" aria-expanded="true" aria-controls="areaPanel0">
-                <span class="area-number">01</span>
-                <span class="area-title">Derecho administrativo</span>
-                <span class="area-sign" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="area-panel" id="areaPanel0" role="region" aria-labelledby="areaTrigger0">
-              <div class="area-panel-inner">
-                <p>Nuestra especialidad: te defendemos frente a la Contraloría y otras entidades públicas.</p>
-                <dl class="service-list">
-                  <div>
-                    <dt>Glosas administrativas o civiles</dt>
-                    <dd>Revisamos cómo se determinó y preparamos la defensa.<button class="topic-link" type="button" data-topic="Glosa administrativa o civil">Consultar este tema <span aria-hidden="true">↗</span></button></dd>
-                  </div>
-                  <div>
-                    <dt>Títulos de crédito</dt>
-                    <dd>Verificamos su origen y su validez, y los impugnamos cuando hay motivos.<button class="topic-link" type="button" data-topic="Título de crédito">Consultar este tema <span aria-hidden="true">↗</span></button></dd>
-                  </div>
-                  <div>
-                    <dt>Sanciones administrativas</dt>
-                    <dd>Impugnamos las de la Contraloría y de otras entidades con los recursos que correspondan.<button class="topic-link" type="button" data-topic="Sanción administrativa o de la Contraloría">Consultar este tema <span aria-hidden="true">↗</span></button></dd>
-                  </div>
-                </dl>
-                <p class="area-note">También revisamos órdenes de reintegro y predeterminaciones de responsabilidades civiles y administrativas.</p>
-                <button class="btn btn-gold btn-small" type="button" data-topic="Caso de Derecho Administrativo">Consultar un caso administrativo</button>
-              </div>
+
+      <div class="carousel reveal" id="carousel" aria-roledescription="carrusel" aria-label="Áreas de práctica">
+        <div class="carousel-track" id="carouselTrack">
+          <article class="slide" aria-roledescription="diapositiva" aria-label="1 de 3: Derecho administrativo">
+            <div class="slide-copy">
+              <p class="label label-light">Nuestra especialidad</p>
+              <h3>Derecho<br>administrativo.</h3>
+              <p>Te defendemos frente a la Contraloría y otras entidades públicas.</p>
+            </div>
+            <div class="slide-detail">
+              <ul class="service-rows">
+                <li><button type="button" data-topic="Glosa administrativa o civil"><span>Glosas administrativas o civiles</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+                <li><button type="button" data-topic="Título de crédito"><span>Títulos de crédito</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+                <li><button type="button" data-topic="Sanción administrativa o de la Contraloría"><span>Sanciones administrativas</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+              </ul>
+              <p class="slide-note">También revisamos órdenes de reintegro y predeterminaciones de responsabilidades civiles y administrativas.</p>
             </div>
           </article>
 
-          <article class="area" data-area="1">
-            <h3 class="area-heading">
-              <button class="area-trigger reveal" id="areaTrigger1" type="button" aria-expanded="false" aria-controls="areaPanel1">
-                <span class="area-number">02</span>
-                <span class="area-title">Casos civiles</span>
-                <span class="area-sign" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="area-panel" id="areaPanel1" role="region" aria-labelledby="areaTrigger1">
-              <div class="area-panel-inner">
-                <p>Contratos, cobros, propiedad y otras controversias entre personas o empresas.</p>
-                <button class="btn btn-gold btn-small" type="button" data-topic="Caso civil">Consultar un caso civil</button>
-              </div>
+          <article class="slide" aria-roledescription="diapositiva" aria-label="2 de 3: Casos civiles">
+            <div class="slide-copy">
+              <p class="label label-light">Derecho civil</p>
+              <h3>Casos<br>civiles.</h3>
+              <p>Contratos, cobros, propiedad y otras controversias entre personas o empresas.</p>
+            </div>
+            <div class="slide-detail">
+              <ul class="service-rows">
+                <li><button type="button" data-topic="Caso civil"><span>Contratos</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+                <li><button type="button" data-topic="Caso civil"><span>Cobros</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+                <li><button type="button" data-topic="Caso civil"><span>Propiedad</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+              </ul>
+              <p class="slide-note">Si tu caso es otra controversia entre personas o empresas, cuéntanos igual.</p>
             </div>
           </article>
 
-          <article class="area" data-area="2">
-            <h3 class="area-heading">
-              <button class="area-trigger reveal" id="areaTrigger2" type="button" aria-expanded="false" aria-controls="areaPanel2">
-                <span class="area-number">03</span>
-                <span class="area-title">Casos penales</span>
-                <span class="area-sign" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div class="area-panel" id="areaPanel2" role="region" aria-labelledby="areaTrigger2">
-              <div class="area-panel-inner">
-                <p>Defensa y acompañamiento en procesos penales, desde las primeras diligencias.</p>
-                <button class="btn btn-gold btn-small" type="button" data-topic="Caso penal">Consultar un caso penal</button>
-              </div>
+          <article class="slide" aria-roledescription="diapositiva" aria-label="3 de 3: Casos penales">
+            <div class="slide-copy">
+              <p class="label label-light">Derecho penal</p>
+              <h3>Casos<br>penales.</h3>
+              <p>Defensa y acompañamiento en procesos penales, desde las primeras diligencias.</p>
+            </div>
+            <div class="slide-detail">
+              <ul class="service-rows">
+                <li><button type="button" data-topic="Caso penal"><span>Defensa en procesos penales</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+                <li><button type="button" data-topic="Caso penal"><span>Acompañamiento durante el proceso</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+                <li><button type="button" data-topic="Caso penal"><span>Primeras diligencias</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></li>
+              </ul>
+              <p class="slide-note">Conviene consultar desde el primer momento del proceso.</p>
             </div>
           </article>
         </div>
+      </div>
 
-        <div class="areas-visual reveal" aria-hidden="true">
-          <div class="area-media is-active" data-media="0"><img src="img/administrativo.jpg" alt="" width="960" height="1200" loading="lazy"></div>
-          <div class="area-media" data-media="1"><img src="img/civil.jpg" alt="" width="960" height="1200" loading="lazy"></div>
-          <div class="area-media" data-media="2"><img src="img/penal.jpg" alt="" width="960" height="1200" loading="lazy"></div>
-          <div class="area-media-caption">
-            <span id="areaCaption">Derecho administrativo</span>
-            <span>Imagen de referencia</span>
-          </div>
+      <div class="carousel-foot">
+        <p>Desliza o usa las flechas para ver cada área.</p>
+        <div class="carousel-dots" id="carouselDots" role="group" aria-label="Elegir área">
+          <button type="button" aria-label="Derecho administrativo"></button>
+          <button type="button" aria-label="Casos civiles"></button>
+          <button type="button" aria-label="Casos penales"></button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Cómo trabajamos: paneles que se expanden -->
   <section class="section process" id="como" aria-labelledby="processTitle">
     <div class="shell">
-      <div class="process-layout">
-        <div class="process-intro">
-          <p class="eyebrow reveal">03 — Cómo trabajamos</p>
-          <h2 class="section-title reveal" id="processTitle">Del primer contacto a la <em>defensa.</em></h2>
-          <p class="process-lede reveal">Un proceso claro, sin tecnicismos innecesarios. La consulta inicial es gratuita.</p>
-          <a class="text-link reveal" href="#contacto">Empezar una conversación <span aria-hidden="true">↗</span></a>
+      <div class="section-head">
+        <div>
+          <p class="label reveal">Cómo trabajamos</p>
+          <h2 class="section-title reveal" id="processTitle">Del primer contacto<br>a la defensa.</h2>
         </div>
-        <ol class="steps" id="steps">
-          <li class="step reveal">
-            <span class="step-number" aria-hidden="true">01</span>
-            <div><h3>Nos cuentas</h3><p>Por el formulario, WhatsApp o llamada. También asesoramos por Zoom.</p></div>
-          </li>
-          <li class="step reveal">
-            <span class="step-number" aria-hidden="true">02</span>
-            <div><h3>Revisamos los documentos</h3><p>Analizamos lo que recibiste y te explicamos las opciones en palabras claras.</p></div>
-          </li>
-          <li class="step reveal">
-            <span class="step-number" aria-hidden="true">03</span>
-            <div><h3>Preparamos la defensa</h3><p>Si decides continuar, armamos la estrategia y te acompañamos hasta el final.</p></div>
-          </li>
-        </ol>
+      </div>
+
+      <div class="panels reveal" id="panels">
+        <article class="panel is-active">
+          <button class="panel-trigger" type="button" aria-expanded="true">
+            <span class="panel-num">01</span>
+            <span class="panel-title">Nos cuentas</span>
+            <span class="round-btn round-btn-small panel-plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="panel-body"><p>Por el formulario, WhatsApp o llamada. También asesoramos por Zoom.</p></div>
+        </article>
+        <article class="panel">
+          <button class="panel-trigger" type="button" aria-expanded="false">
+            <span class="panel-num">02</span>
+            <span class="panel-title">Revisamos los documentos</span>
+            <span class="round-btn round-btn-small panel-plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="panel-body"><p>Analizamos lo que recibiste y te explicamos las opciones en palabras claras.</p></div>
+        </article>
+        <article class="panel">
+          <button class="panel-trigger" type="button" aria-expanded="false">
+            <span class="panel-num">03</span>
+            <span class="panel-title">Preparamos la defensa</span>
+            <span class="round-btn round-btn-small panel-plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="panel-body"><p>Si decides continuar, armamos la estrategia con los recursos que correspondan.</p></div>
+        </article>
+        <article class="panel">
+          <button class="panel-trigger" type="button" aria-expanded="false">
+            <span class="panel-num">04</span>
+            <span class="panel-title">Te acompañamos</span>
+            <span class="round-btn round-btn-small panel-plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          </button>
+          <div class="panel-body"><p>Seguimos contigo hasta el final del proceso y te mantenemos al tanto.</p></div>
+        </article>
+      </div>
+
+      <div class="process-foot">
+        <p>Atención directa de los abogados del despacho.</p>
+        <a class="text-link" href="#contacto">Empezar una conversación <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
 
+  <!-- Equipo -->
   <section class="section team" id="equipo" aria-labelledby="teamTitle">
     <div class="shell">
-      <div class="team-head">
+      <div class="section-head">
         <div>
-          <p class="eyebrow reveal">04 — Equipo</p>
-          <h2 class="section-title reveal" id="teamTitle">Quiénes <em>te atienden.</em></h2>
+          <p class="label reveal">Equipo</p>
+          <h2 class="section-title reveal" id="teamTitle">Quiénes te atienden.</h2>
         </div>
-        <p class="team-intro reveal">Atención directa de los abogados del despacho. Escríbenos y conversamos sobre tu caso.</p>
       </div>
       <div class="team-grid">
         <article class="person reveal">
-          <div class="person-portrait">
-            <span class="person-initials" aria-hidden="true">EC</span>
-            <span class="person-line" aria-hidden="true"></span>
-            <span class="person-label">Abogado</span>
+          <div class="person-portrait" aria-hidden="true">
+            <img class="person-mark" src="logo-monograma.png" alt="" width="224" height="240" loading="lazy">
+            <span class="person-initials">EC</span>
           </div>
           <div class="person-info">
-            <p class="person-role">Máster en Derecho Administrativo</p>
+            <p class="label">Máster en Derecho Administrativo</p>
             <h3>Edison Geovany Coque Procel</h3>
-            <a class="text-link" href="#contacto">Consultar <span aria-hidden="true">↗</span></a>
+            <a class="round-btn" href="#contacto" aria-label="Consultar con Edison Geovany Coque Procel"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
         <article class="person reveal">
-          <div class="person-portrait">
-            <span class="person-initials" aria-hidden="true">JC</span>
-            <span class="person-line" aria-hidden="true"></span>
-            <span class="person-label">Abogado</span>
+          <div class="person-portrait" aria-hidden="true">
+            <img class="person-mark" src="logo-monograma.png" alt="" width="224" height="240" loading="lazy">
+            <span class="person-initials">JC</span>
           </div>
           <div class="person-info">
-            <p class="person-role">Abogado</p>
+            <p class="label">Abogado</p>
             <h3>Jhonny Xavier Coque Torres</h3>
-            <a class="text-link" href="#contacto">Consultar <span aria-hidden="true">↗</span></a>
+            <a class="round-btn" href="#contacto" aria-label="Consultar con Jhonny Xavier Coque Torres"><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
+  <!-- Preguntas -->
   <section class="section faq" id="preguntas" aria-labelledby="faqTitle">
-    <div class="shell">
-      <div class="faq-layout">
-        <div class="faq-intro">
-          <p class="eyebrow reveal">05 — Preguntas</p>
-          <h2 class="section-title reveal" id="faqTitle">Preguntas <em>frecuentes.</em></h2>
-          <p class="faq-note reveal">Si no encuentras tu respuesta, puedes escribirnos directamente.</p>
-          <a class="text-link reveal" href="#contacto">Hacer una consulta <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="faq-list reveal">
-          <details>
-            <summary><span class="faq-num">01</span><span>¿Qué documentos debo tener a la mano?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <div class="faq-answer"><p>Cualquier documento que hayas recibido: la notificación, la resolución, la glosa o el título de crédito. Si no los tienes, cuéntanos lo ocurrido con tus palabras.</p></div>
-          </details>
-          <details>
-            <summary><span class="faq-num">02</span><span>¿Hay plazos para reclamar?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <div class="faq-answer"><p>Sí, y en muchos casos son cortos. Conviene consultar apenas recibas la notificación.</p></div>
-          </details>
-          <details>
-            <summary><span class="faq-num">03</span><span>¿Atienden otros tipos de casos?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <div class="faq-answer"><p>Sí. Además de lo administrativo, llevamos casos civiles y penales.</p></div>
-          </details>
-          <details>
-            <summary><span class="faq-num">04</span><span>¿Lo que cuento es confidencial?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <div class="faq-answer"><p>Sí. Se trata con reserva y solo se usa para atender tu consulta.</p></div>
-          </details>
-        </div>
+    <div class="shell faq-layout">
+      <div class="faq-intro">
+        <p class="label reveal">Preguntas</p>
+        <h2 class="section-title reveal" id="faqTitle">Preguntas frecuentes.</h2>
+        <p class="reveal">Si no encuentras tu respuesta, puedes escribirnos directamente.</p>
+        <a class="text-link reveal" href="#contacto">Hacer una consulta <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary><span>¿Qué documentos debo tener a la mano?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><p>Cualquier documento que hayas recibido: la notificación, la resolución, la glosa o el título de crédito. Si no los tienes, cuéntanos lo ocurrido con tus palabras.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Hay plazos para reclamar?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><p>Sí, y en muchos casos son cortos. Conviene consultar apenas recibas la notificación.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Atienden otros tipos de casos?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><p>Sí. Además de lo administrativo, llevamos casos civiles y penales.</p></div>
+        </details>
+        <details>
+          <summary><span>¿Lo que cuento es confidencial?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-answer"><p>Sí. Se trata con reserva y solo se usa para atender tu consulta.</p></div>
+        </details>
       </div>
     </div>
   </section>
 
+  <!-- Contacto -->
   <section class="section contact" id="contacto" aria-labelledby="contactTitle">
-    <div class="contact-background" aria-hidden="true">
-      <img src="img/contacto-ancho.jpg" alt="" width="1920" height="1080" loading="lazy">
-    </div>
-    <div class="contact-overlay" aria-hidden="true"></div>
-    <div class="shell contact-layout">
-      <div class="contact-copy">
-        <p class="eyebrow reveal">06 — Contacto</p>
-        <h2 class="section-title reveal" id="contactTitle">Cuéntanos <em>qué pasó.</em></h2>
-        <p class="contact-lede reveal">Escríbelo con tus palabras. Te respondemos por WhatsApp o por correo.</p>
-        <div class="contact-details reveal">
-          <div class="contact-item">
-            <span class="contact-label">Teléfonos y WhatsApp</span>
-            <p><a href="tel:+593999703098">0999 703 098</a><span aria-hidden="true"> / </span><a href="tel:+593999221182">0999 221 182</a></p>
-          </div>
-          <div class="contact-item">
-            <span class="contact-label">Correo</span>
-            <p><a href="mailto:abogadosconsultoreslatacunga@gmail.com">abogadosconsultoreslatacunga@gmail.com</a></p>
-          </div>
-          <div class="contact-item">
-            <span class="contact-label">Oficina</span>
-            <p>G. Gral Maldonado y C. 2 de Mayo<br>Latacunga, Cotopaxi, Ecuador</p>
-            <a class="contact-map" href="https://maps.app.goo.gl/3pDDBTSWdL78ThUX9?g_st=ac" target="_blank" rel="noopener">Ver ubicación en Google Maps <span aria-hidden="true">↗</span></a>
+    <div class="shell contact-frame">
+      <div class="contact-media">
+        <img src="img/oficina.jpg" alt="Edificio de esquina donde funciona la oficina de Abogados Consultores" width="864" height="1032" loading="lazy">
+        <div class="contact-media-shade" aria-hidden="true"></div>
+        <div class="contact-media-copy">
+          <p class="label label-light">Nuestra oficina</p>
+          <p class="contact-address">G. Gral Maldonado y C. 2 de Mayo<br>Latacunga, Cotopaxi, Ecuador</p>
+          <a class="text-link text-link-light" href="https://maps.app.goo.gl/3pDDBTSWdL78ThUX9?g_st=ac" target="_blank" rel="noopener">Ver ubicación en Google Maps <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="contact-lines">
+            <div>
+              <span>Teléfonos y WhatsApp</span>
+              <a href="tel:+593999703098">0999 703 098</a>
+              <a href="tel:+593999221182">0999 221 182</a>
+            </div>
+            <div>
+              <span>Correo</span>
+              <a href="mailto:abogadosconsultoreslatacunga@gmail.com">abogadosconsultoreslatacunga@gmail.com</a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="form-card reveal">
-        <form id="caseForm" novalidate>
-          <div class="form-head">
-            <span class="form-badge">Consulta gratuita</span>
-            <h3>Envíanos tu caso</h3>
-            <p>Completa los datos. Al enviar, tu consulta llegará directamente a nuestro correo.</p>
-          </div>
+      <div class="contact-panel">
+        <h2 class="section-title reveal" id="contactTitle">Cuéntanos qué pasó.</h2>
+
+        <form id="caseForm" class="reveal" novalidate>
           <div class="form-grid">
             <div class="field">
               <label for="name">Nombre completo</label>
@@ -432,7 +422,7 @@
             </div>
             <div class="field field-full">
               <label for="message">¿Qué ocurrió?</label>
-              <textarea id="message" name="message" rows="5" placeholder="Cuéntanos brevemente lo que pasó y qué documentos recibiste." aria-describedby="error-message" required></textarea>
+              <textarea id="message" name="message" rows="4" placeholder="Cuéntanos brevemente lo que pasó y qué documentos recibiste." aria-describedby="error-message" required></textarea>
               <span class="field-error" id="error-message" role="alert"></span>
             </div>
           </div>
@@ -442,11 +432,12 @@
             <span>Acepto que usen mis datos solo para responder mi consulta, según la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span>
           </label>
           <span class="field-error" id="error-consent" role="alert"></span>
-          <button class="btn btn-gold form-submit" id="submitButton" type="submit">
-            <span>Enviar mi caso</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <p class="form-legal">Si prefieres, también puedes escribir directamente a <a href="mailto:abogadosconsultoreslatacunga@gmail.com">abogadosconsultoreslatacunga@gmail.com</a>.</p>
+          <div class="form-actions">
+            <button class="btn btn-navy form-submit" id="submitButton" type="submit">
+              <span>Enviar mi caso</span>
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
           <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -462,44 +453,40 @@
         <span class="brand-name"><span>Abogados</span><span>Consultores</span></span>
       </a>
       <p>Consorcio jurídico especializado en Derecho Administrativo. Latacunga, Cotopaxi, Ecuador.</p>
-      <a class="text-link text-link-light" href="https://wa.me/593999221182?text=Hola%2C%20quisiera%20una%20consulta%20gratuita." data-wa="Hola, quisiera una consulta gratuita." target="_blank" rel="noopener">Hablemos por WhatsApp <span aria-hidden="true">↗</span></a>
     </div>
-    <nav class="footer-nav" aria-label="Navegación del pie de página">
+    <nav class="footer-col" aria-label="Navegación del pie de página">
       <span class="footer-label">Navegación</span>
-      <a href="#quienes">Quiénes somos</a>
+      <a href="#quienes">La firma</a>
       <a href="#areas">Áreas de práctica</a>
       <a href="#como">Cómo trabajamos</a>
       <a href="#equipo">Equipo</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <div class="footer-contact">
+    <div class="footer-col">
       <span class="footer-label">Contacto</span>
       <a href="tel:+593999703098">0999 703 098</a>
       <a href="tel:+593999221182">0999 221 182</a>
       <a href="mailto:abogadosconsultoreslatacunga@gmail.com">abogadosconsultoreslatacunga@gmail.com</a>
-      <p>G. Gral Maldonado y C. 2 de Mayo<br>Latacunga, Cotopaxi, Ecuador</p>
     </div>
-    <div class="footer-legal">
+    <div class="footer-col">
       <span class="footer-label">Legal</span>
       <a href="legal.html#aviso">Aviso legal</a>
       <a href="legal.html#privacidad">Política de privacidad</a>
-      <span class="footer-label footer-label-spaced">Fotografías</span>
-      <p class="footer-credits">Imágenes de referencia de Wikimedia Commons: Carol M. Highsmith (dominio público), Dominic (CC0), John Trainor (CC BY 2.0), advokatsmart.no (CC BY 2.0) y Ymblanter (CC BY-SA 4.0).</p>
+      <a class="footer-wa" href="https://wa.me/593999221182?text=Hola%2C%20quisiera%20una%20consulta%20gratuita." data-wa="Hola, quisiera una consulta gratuita." target="_blank" rel="noopener">Hablemos por WhatsApp <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
   <div class="shell footer-bottom">
     <p>© <span id="year">2026</span> Abogados Consultores. Todos los derechos reservados.</p>
     <p>La información de este sitio es general y no sustituye una consulta legal personalizada.</p>
+    <p class="footer-credits">Algunas imágenes de referencia provienen de Wikimedia Commons: Carol M. Highsmith (dominio público), Dominic (CC0), John Trainor (CC BY 2.0), advokatsmart.no (CC BY 2.0) y Ymblanter (CC BY-SA 4.0).</p>
   </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/593999221182?text=Hola%2C%20quisiera%20una%20consulta%20gratuita." data-wa="Hola, quisiera una consulta gratuita." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <span class="wa-float-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M8.5 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .6.4.6.9 1.1 1.5 1.5.3.2.5.1.6 0l.6-.6c.1-.2.3-.2.5-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.2.6-.5.8-.4.3-.9.4-1.5.4-1.4 0-3.4-1-4.8-2.4-1.4-1.4-2.3-3.3-2.3-4.6 0-.6.2-1 .4-1.4Z"/></svg>
-  </span>
-  <span class="wa-float-text">WhatsApp</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.5a8.4 8.4 0 1 1 15.4-4.4Z"/><path d="M8.5 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .6.4.6.9 1.1 1.5 1.5.3.2.5.1.6 0l.6-.6c.1-.2.3-.2.5-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.2.6-.5.8-.4.3-.9.4-1.5.4-1.4 0-3.4-1-4.8-2.4-1.4-1.4-2.3-3.3-2.3-4.6 0-.6.2-1 .4-1.4Z"/></svg>
+  <span>WhatsApp</span>
 </a>
 
-<script src="script.js" defer></script>
+<script src="script.js?v=2" defer></script>
 </body>
 </html>

@@ -13,6 +13,17 @@
   var $$ = function (selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); };
   var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
     (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent));
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  /* Entrada de la portada */
+  function markLoaded() {
+    window.requestAnimationFrame(function () {
+      document.documentElement.classList.add("is-loaded");
+    });
+  }
+  if (document.readyState === "complete") markLoaded();
+  else window.addEventListener("load", markLoaded);
+  window.setTimeout(markLoaded, 1800);
 
   /* Año del pie de página */
   var year = $("#year");
@@ -20,7 +31,6 @@
 
   /* -----------------------------------------------------------------------
      WhatsApp: app en el móvil y WhatsApp Web en computador.
-     Los enlaces se abren en una pestaña nueva y la web sigue abierta.
      ----------------------------------------------------------------------- */
   function whatsappUrl(text) {
     var message = encodeURIComponent(text || "Hola, quisiera una consulta gratuita.");
@@ -35,32 +45,34 @@
   });
 
   /* -----------------------------------------------------------------------
-     Cabecera, progreso de lectura y línea de pasos
+     Scroll: cabecera, progreso, sección actual y botón flotante
      ----------------------------------------------------------------------- */
   var header = $("#siteHeader");
   var progress = $("#scrollProgress");
-  var steps = $("#steps");
-  var heroMedia = $(".hero-media");
+  var waFloat = $(".wa-float");
+  var navLinks = $$(".header-nav a");
+  var navTargets = navLinks.map(function (link) {
+    return document.getElementById(link.getAttribute("href").slice(1));
+  });
   var ticking = false;
 
   function updateScrollUI() {
     var scrollY = window.scrollY || window.pageYOffset;
-    var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var viewH = window.innerHeight;
+    var maxScroll = Math.max(1, document.documentElement.scrollHeight - viewH);
     var ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
 
-    if (header) header.classList.toggle("is-scrolled", scrollY > 32);
+    if (header) header.classList.toggle("is-scrolled", scrollY > 24);
     if (progress) progress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    if (waFloat) waFloat.classList.toggle("is-visible", scrollY > viewH * 0.6);
 
-    if (heroMedia && !reduceMotion && scrollY < window.innerHeight * 1.2) {
-      heroMedia.style.translate = "0 " + Math.min(70, scrollY * 0.12).toFixed(1) + "px";
-    }
-
-    if (steps) {
-      var rect = steps.getBoundingClientRect();
-      var start = window.innerHeight * 0.78;
-      var value = (start - rect.top) / Math.max(1, rect.height);
-      steps.style.setProperty("--step-progress", Math.min(1, Math.max(0, value)).toFixed(4));
-    }
+    var current = -1;
+    navTargets.forEach(function (target, index) {
+      if (target && target.getBoundingClientRect().top < viewH * 0.4) current = index;
+    });
+    navLinks.forEach(function (link, index) {
+      link.classList.toggle("is-current", index === current);
+    });
 
     ticking = false;
   }
@@ -88,7 +100,7 @@
         entry.target.classList.add("is-visible");
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -7% 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
 
     revealItems.forEach(function (item) { revealObserver.observe(item); });
   }
@@ -102,11 +114,8 @@
 
   function openMenu() {
     if (!menu || menu.open) return;
-    if (typeof menu.showModal === "function") {
-      menu.showModal();
-    } else {
-      menu.setAttribute("open", "");
-    }
+    if (typeof menu.showModal === "function") menu.showModal();
+    else menu.setAttribute("open", "");
     document.body.classList.add("menu-open");
     if (menuButton) menuButton.setAttribute("aria-expanded", "true");
     if (menuClose) menuClose.focus();
@@ -125,10 +134,6 @@
       document.body.classList.remove("menu-open");
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.focus();
-    });
-
-    menu.addEventListener("click", function (event) {
-      if (event.target === menu) closeMenu();
     });
 
     $$("[data-menu-link]", menu).forEach(function (link) {
@@ -150,60 +155,172 @@
   }
 
   /* -----------------------------------------------------------------------
-     Áreas de práctica: acordeón con imagen activa
+     Áreas de práctica: carrusel con flechas, puntos, teclado y arrastre
      ----------------------------------------------------------------------- */
-  var areaRoot = $("[data-active-area]");
-  if (areaRoot) {
-    var areas = $$(".area", areaRoot);
-    var areaTriggers = $$(".area-trigger", areaRoot);
-    var areaMedia = $$(".area-media", areaRoot);
-    var areaCaption = $("#areaCaption");
-    var areaTitles = ["Derecho administrativo", "Casos civiles", "Casos penales"];
+  var carousel = $("#carousel");
+  if (carousel) {
+    var track = $("#carouselTrack");
+    var slides = $$(".slide", track);
+    var dots = $$("#carouselDots button");
+    var prevBtn = $("#slidePrev");
+    var nextBtn = $("#slideNext");
+    var currentLabel = $("#slideCurrent");
+    var totalLabel = $("#slideTotal");
+    var slideIndex = 0;
 
-    function openArea(index, focusTrigger) {
-      areas.forEach(function (area, position) {
-        var isOpen = position === index;
-        area.classList.toggle("is-open", isOpen);
+    if (totalLabel) totalLabel.textContent = pad(slides.length);
 
-        var trigger = $(".area-trigger", area);
-        var panel = $(".area-panel", area);
-        if (trigger) trigger.setAttribute("aria-expanded", String(isOpen));
-        if (panel) panel.inert = !isOpen;
-      });
-
-      areaMedia.forEach(function (media, position) {
-        media.classList.toggle("is-active", position === index);
-      });
-
-      if (areaCaption && areaTitles[index]) areaCaption.textContent = areaTitles[index];
-      areaRoot.setAttribute("data-active-area", String(index));
-
-      if (focusTrigger && areaTriggers[index]) areaTriggers[index].focus();
+    function slideOffset(index) {
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      return index * (carousel.clientWidth + gap);
     }
 
-    areas.forEach(function (area, index) {
-      var trigger = $(".area-trigger", area);
-      if (trigger) {
-        trigger.addEventListener("click", function () { openArea(index); });
-      }
+    function goTo(index) {
+      slideIndex = Math.max(0, Math.min(slides.length - 1, index));
+      track.style.transform = "translate3d(" + (-slideOffset(slideIndex)) + "px, 0, 0)";
+
+      slides.forEach(function (slide, position) {
+        var active = position === slideIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+        slide.inert = !active;
+      });
+      dots.forEach(function (dot, position) {
+        dot.setAttribute("aria-current", String(position === slideIndex));
+      });
+      if (currentLabel) currentLabel.textContent = pad(slideIndex + 1);
+      if (prevBtn) prevBtn.disabled = slideIndex === 0;
+      if (nextBtn) nextBtn.disabled = slideIndex === slides.length - 1;
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", function () { goTo(slideIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { goTo(slideIndex + 1); });
+    dots.forEach(function (dot, position) {
+      dot.addEventListener("click", function () { goTo(position); });
     });
 
-    if (areaTriggers.length) {
-      areaTriggers.forEach(function (trigger, index) {
-        trigger.addEventListener("keydown", function (event) {
-          var next = null;
-          if (event.key === "ArrowDown") next = (index + 1) % areaTriggers.length;
-          if (event.key === "ArrowUp") next = (index - 1 + areaTriggers.length) % areaTriggers.length;
-          if (event.key === "Home") next = 0;
-          if (event.key === "End") next = areaTriggers.length - 1;
-          if (next === null) return;
-          event.preventDefault();
-          openArea(next, true);
-        });
+    carousel.setAttribute("tabindex", "0");
+    carousel.addEventListener("keydown", function (event) {
+      if (event.target !== carousel) return;
+      if (event.key === "ArrowRight") { event.preventDefault(); goTo(slideIndex + 1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); goTo(slideIndex - 1); }
+    });
+
+    /* Arrastre con ratón o dedo */
+    var dragStartX = 0;
+    var dragStartY = 0;
+    var dragDelta = 0;
+    var dragging = false;
+    var dragLocked = false;
+
+    carousel.addEventListener("pointerdown", function (event) {
+      if (event.button !== 0 || event.target.closest("button, a")) return;
+      dragging = true;
+      dragLocked = false;
+      dragStartX = event.clientX;
+      dragStartY = event.clientY;
+      dragDelta = 0;
+    });
+
+    window.addEventListener("pointermove", function (event) {
+      if (!dragging) return;
+      var dx = event.clientX - dragStartX;
+      var dy = event.clientY - dragStartY;
+      if (!dragLocked) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        if (Math.abs(dy) > Math.abs(dx)) { dragging = false; return; }
+        dragLocked = true;
+        carousel.classList.add("is-dragging");
+      }
+      dragDelta = dx;
+      var edge = (slideIndex === 0 && dx > 0) || (slideIndex === slides.length - 1 && dx < 0);
+      var offset = -slideOffset(slideIndex) + (edge ? dx * 0.3 : dx);
+      track.style.transform = "translate3d(" + offset + "px, 0, 0)";
+    });
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      carousel.classList.remove("is-dragging");
+      if (!dragLocked) return;
+      var threshold = Math.min(120, carousel.clientWidth * 0.15);
+      if (dragDelta < -threshold) goTo(slideIndex + 1);
+      else if (dragDelta > threshold) goTo(slideIndex - 1);
+      else goTo(slideIndex);
+    }
+
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    window.addEventListener("resize", function () { goTo(slideIndex); });
+
+    goTo(0);
+  }
+
+  /* -----------------------------------------------------------------------
+     Cómo trabajamos: paneles que se expanden. Avanzan solos mientras la
+     sección está a la vista, hasta que la persona elige uno.
+     ----------------------------------------------------------------------- */
+  var panelsRoot = $("#panels");
+  if (panelsRoot) {
+    var panels = $$(".panel", panelsRoot);
+    var panelIndex = 0;
+    var panelTimer = null;
+    var panelsUserChose = false;
+
+    function openPanel(index) {
+      panelIndex = index;
+      panels.forEach(function (panel, position) {
+        var active = position === index;
+        panel.classList.toggle("is-active", active);
+        var trigger = $(".panel-trigger", panel);
+        if (trigger) trigger.setAttribute("aria-expanded", String(active));
       });
     }
 
-    openArea(0);
+    function stopAuto() {
+      if (panelTimer) window.clearInterval(panelTimer);
+      panelTimer = null;
+    }
+
+    function startAuto() {
+      if (reduceMotion || panelsUserChose || panelTimer) return;
+      panelTimer = window.setInterval(function () {
+        openPanel((panelIndex + 1) % panels.length);
+      }, 4200);
+    }
+
+    /* El avance automático se detiene en cuanto la persona entra con el
+       teclado o el puntero, para que nada se mueva mientras lee. */
+    function userTookOver() {
+      panelsUserChose = true;
+      stopAuto();
+    }
+    panelsRoot.addEventListener("focusin", userTookOver);
+    panelsRoot.addEventListener("pointerdown", userTookOver);
+
+    panels.forEach(function (panel, index) {
+      var trigger = $(".panel-trigger", panel);
+      if (!trigger) return;
+      trigger.addEventListener("click", function () {
+        userTookOver();
+        openPanel(index);
+      });
+      panel.addEventListener("mouseenter", function () {
+        if (!window.matchMedia("(hover: hover) and (min-width: 821px)").matches) return;
+        panelsUserChose = true;
+        stopAuto();
+        openPanel(index);
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) startAuto();
+          else stopAuto();
+        });
+      }, { threshold: 0.45 }).observe(panelsRoot);
+    }
   }
 
   /* -----------------------------------------------------------------------
@@ -220,19 +337,19 @@
     topicSelect.value = found ? found.value : "Otro o no estoy seguro";
   }
 
-  $$("[data-topic]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      setTopic(button.getAttribute("data-topic") || "");
-      var contact = $("#contacto");
-      if (contact) contact.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-topic]");
+    if (!button) return;
+    setTopic(button.getAttribute("data-topic") || "");
+    var contact = $("#contacto");
+    if (contact) contact.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
 
-      window.setTimeout(function () {
-        if (window.matchMedia("(min-width: 900px)").matches) {
-          var name = $("#name");
-          if (name) name.focus({ preventScroll: true });
-        }
-      }, reduceMotion ? 20 : 750);
-    });
+    window.setTimeout(function () {
+      if (window.matchMedia("(min-width: 900px)").matches) {
+        var name = $("#name");
+        if (name) name.focus({ preventScroll: true });
+      }
+    }, reduceMotion ? 20 : 750);
   });
 
   /* -----------------------------------------------------------------------
@@ -255,6 +372,7 @@
     if (!input) return;
     var field = input.closest(".field");
     if (field) field.classList.remove("is-invalid");
+    input.removeAttribute("aria-invalid");
     if (input === fieldConsent) input.closest(".check-field").classList.remove("is-invalid");
     var error = document.getElementById("error-" + input.id);
     if (error) error.textContent = "";
@@ -284,6 +402,10 @@
       var input = pair[1];
       var field = input ? input.closest(".field") : null;
       if (field) field.classList.toggle("is-invalid", Boolean(errors[pair[0]]));
+      if (input) {
+        if (errors[pair[0]]) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+      }
       var error = document.getElementById("error-" + pair[0]);
       if (error) error.textContent = errors[pair[0]] || "";
     });
@@ -291,6 +413,8 @@
     if (fieldConsent) {
       var check = fieldConsent.closest(".check-field");
       if (check) check.classList.toggle("is-invalid", Boolean(errors.consent));
+      if (errors.consent) fieldConsent.setAttribute("aria-invalid", "true");
+      else fieldConsent.removeAttribute("aria-invalid");
       var consentError = document.getElementById("error-consent");
       if (consentError) consentError.textContent = errors.consent || "";
     }
